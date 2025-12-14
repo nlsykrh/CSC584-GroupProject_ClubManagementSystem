@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Club</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Sidebar + Topbar placeholder -->
+<div id="sidebar-container"></div>
+
+<div class="main-content">
+    <header>
+        <h1>Add New Club</h1>
+        <p>Fill in the details below to register a new club.</p>
+    </header>
+
+    <!-- Form -->
+    <form id="addClubForm">
+        <div class="form-group">
+            <label for="clubName">Club Name</label>
+            <input type="text" id="clubName" name="clubName">
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="dateCreated">Date Created</label>
+            <input type="date" id="dateCreated" name="dateCreated">
+        </div>
+
+        <div class="form-group">
+            <label for="lecturer">Lecturer in Charge</label>
+            <input type="text" id="lecturer" name="lecturer">
+        </div>
+
+        <div class="form-actions">
+            <a href="adminDashboard.html" class="btn">Back to Club Lists</a>
+            <button type="submit" class="btn-submit">Submit</button>
+        </div>
+    </form>
+</div>
+
+<!-- Scripts -->
+<script src="sidebar.js"></script>
+<script>
+    // Load sidebar + topbar for lecturer role
+    loadSidebar('admin');
+
+    // Popup + redirect on submit
+    document.getElementById('addClubForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // stop actual form submission
+        alert("club added");
+        window.location.href = "adminDashboard.html";
+    });
+</script>
+
+</body>
+</html>

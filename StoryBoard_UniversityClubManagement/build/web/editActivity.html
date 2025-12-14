@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Edit Activity - Demo</title>
+        <link rel="stylesheet" href="styles.css">
+        <style>
+            .form-container {
+                max-width: 600px;
+                margin: 0 auto;
+                padding: 20px;
+                background: white;
+                border-radius: 10px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+            .form-header {
+                text-align: center;
+                margin-bottom: 30px;
+            }
+            .form-header h1 {
+                color: #cc6671;
+            }
+            .form-group {
+                margin-bottom: 20px;
+            }
+            label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: bold;
+            }
+            .form-buttons {
+                display: flex;
+                gap: 10px;
+                margin-top: 20px;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Sidebar Container -->
+        <div id="sidebar-container"></div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="form-container">
+                <div class="form-header">
+                    <h1>Edit Activity</h1>
+                    <p>This form simulates activity editing for storyboard</p>
+                </div>
+
+                <form action="activityUpdated.html" method="get">
+                    <div class="form-group">
+                        <label for="name">Activity Name</label>
+                        <input type="text" id="name" name="name" value="Updated Activity Name" required class="event-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" name="date" value="2024-03-25" required class="event-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time">Time</label>
+                        <input type="time" id="time" name="time" value="15:00" required class="event-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="venue">Venue</label>
+                        <input type="text" id="venue" name="venue" value="Updated Venue" required class="event-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="visibility">Visibility</label>
+                        <select id="visibility" name="visibility" class="event-input">
+                            <option value="PUBLIC" selected>Public</option>
+                            <option value="CLUB_ONLY">Club Only</option>
+                        </select>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="event-btn" style="flex: 1;">Update Activity</button>
+                        <button type="button" class="event-btn event-btn-secondary" onclick="window.location.href='listActivitiesLecturerMT.html'" style="flex: 1;">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script src="sidebar.js"></script>
+        <script>
+            loadSidebar('lecturerMT');
+        </script>
+    </body>
+</html>

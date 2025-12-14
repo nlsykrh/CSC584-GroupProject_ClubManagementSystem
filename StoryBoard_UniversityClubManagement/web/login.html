@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Management System - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: url('images/bg.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.2); 
+            z-index: -1;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 15px; /* Reduced from 30px */
+            color: white;
+            width: 100%;
+        }
+        
+        .page-title h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+            white-space: nowrap;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            z-index: 1;
+        }
+        
+        .login-box {
+            background: white;
+            border-radius: 12px;
+            padding: 20px 25px 25px 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            transition: transform 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(2px);
+        }
+        
+        .login-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .login-header {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .login-header h2 {
+            font-size: 1.6rem;
+            color: #cc6671;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .login-header p {
+            font-size: 0.95rem;
+            color: #7f8c8d;
+            font-weight: 400;
+            margin: 0;
+            margin-bottom: 15px;
+        }
+        
+        .role-selection {
+            margin-bottom: 18px;
+        }
+        
+        .role-selection label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.9rem;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 5px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        .radio-option input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            margin-right: 6px;
+            cursor: pointer;
+            accent-color: black;
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.9rem;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .input-with-icon input {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            background: white;
+            color: #333;
+        }
+        
+        .input-with-icon input:focus {
+            border-color: #cc6671;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(204, 102, 113, 0.2);
+        }
+        
+        .input-with-icon input::placeholder {
+            color: #888;
+        }
+        
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 12px;
+        }
+        
+        .checkbox-wrapper input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            cursor: pointer;
+            accent-color: #cc6671;
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .forgot-password {
+            color: #cc6671;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        .login-btn {
+            background: linear-gradient(145deg, #cc6671, #c19ca3);
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .login-btn:hover {
+            background: linear-gradient(145deg, #b85561, #a88c92);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .form-footer {
+            text-align: center;
+            padding-top: 10px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .form-footer p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        
+        .form-footer a {
+            color: #cc6671;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .error {
+            color: #e74c3c;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                max-width: 340px;
+            }
+            
+            .page-title h1 {
+                font-size: 2.2rem;
+                white-space: normal;
+                line-height: 1.2;
+            }
+            
+            .login-box {
+                padding: 18px 22px 22px 22px;
+            }
+            
+            .login-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .radio-group {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            body {
+                background-attachment: scroll;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .container {
+                max-width: 300px;
+            }
+            
+            .login-box {
+                padding: 16px 20px 20px 20px;
+            }
+            
+            .page-title h1 {
+                font-size: 1.9rem;
+            }
+            
+            .login-header h2 {
+                font-size: 1.4rem;
+            }
+            
+            .login-btn {
+                padding: 10px;
+                font-size: 0.95rem;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+                gap: 8px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="page-title">
+        <h1>Club Management System</h1>
+    </div>
+    
+    <div class="container">
+        <div class="login-box">
+            <div class="login-header">
+                <h2>Member Login</h2>
+                <p>Welcome back! Please login to your account</p>
+                
+                <div class="role-selection">
+                   <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="userRole" value="admin" checked> Admin</label>
+                        <label class="radio-option"><input type="radio" name="userRole" value="lecture"> Lecture/MT</label>
+                        <label class="radio-option"><input type="radio" name="userRole" value="student"> Student</label>
+                   </div>
+                </div>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="loginEmail" placeholder="Enter your email">
+                    </div>
+                    <div class="error" id="loginEmailError">Please enter a valid email address</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="Enter your password">
+                    </div>
+                    <div class="error" id="loginPasswordError">Password is required</div>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login to Your Account
+                </button>
+                
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="register.html">Register here</a></p>
+                </div>
+            </form> 
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('loginForm');
+            
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                let isValid = true;
+                
+                const loginEmail = document.getElementById('loginEmail');
+                const loginEmailError = document.getElementById('loginEmailError');
+                const email = loginEmail.value;
+                
+                const hasAtSymbol = email.includes('@');
+                const hasDot = email.includes('.');
+                
+                if (!hasAtSymbol || !hasDot) {
+                    loginEmailError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    loginEmailError.style.display = 'none';
+                }
+                
+                const loginPassword = document.getElementById('loginPassword');
+                const loginPasswordError = document.getElementById('loginPasswordError');
+                
+                if (loginPassword.value.trim() === '') {
+                    loginPasswordError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    loginPasswordError.style.display = 'none';
+                }
+                
+                if (isValid) {
+                    const submitBtn = loginForm.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+                    submitBtn.disabled = true;
+                    
+                    setTimeout(function() {
+                        const selectedRole = document.querySelector('input[name="userRole"]:checked').value;
+                        let redirectUrl = '';
+                        
+                        switch(selectedRole) {
+                            case 'admin':
+                                redirectUrl = 'adminDashboard.html';
+                                break;
+                            case 'lecture':
+                                redirectUrl = 'lecturerMTDashboard.html';
+                                break;
+                            case 'student':
+                                redirectUrl = 'studentDashboard.html';
+                                break;
+                            default:
+                                redirectUrl = 'studentDashboard.html';
+                        }
+                        
+                        alert(`Login successful as ${selectedRole}! Redirecting to dashboard...`);
+                        window.location.href = redirectUrl;
+                        
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }, 1500);
+                }
+            });
+            
+            document.querySelector('.forgot-password').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Password reset feature would be implemented here. In a real app, this would send a reset email.');
+            });
+        });
+    </script>
+</body>
+</html>

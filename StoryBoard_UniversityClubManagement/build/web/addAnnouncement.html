@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Create Announcement - Demo</title>
+        <link rel="stylesheet" href="styles.css">
+        <style>
+            .form-container {
+                max-width: 600px;
+                margin: 0 auto;
+                padding: 20px;
+                background: white;
+                border-radius: 10px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+            .form-header {
+                text-align: center;
+                margin-bottom: 30px;
+            }
+            .form-header h1 {
+                color: #cc6671;
+            }
+            .activity-info {
+                background: #e6f7ff;
+                padding: 15px;
+                border-radius: 5px;
+                margin-bottom: 20px;
+                border-left: 4px solid #2196F3;
+            }
+            .form-group {
+                margin-bottom: 20px;
+            }
+            label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: bold;
+            }
+            .form-buttons {
+                display: flex;
+                gap: 10px;
+                margin-top: 20px;
+            }
+            small {
+                color: #666;
+                font-size: 14px;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Sidebar Container -->
+        <div id="sidebar-container"></div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="form-container">
+                <div class="form-header">
+                    <h1>Create Announcement - Demo</h1>
+                    <p>This form shows Google Form link attachment feature</p>
+                </div>
+
+                <div class="activity-info">
+                    <strong>Creating announcement for activity:</strong> Sample Activity
+                </div>
+
+                <form action="announcementCreated.html" method="get">
+                    <div class="form-group">
+                        <label for="title">Title</label>
+                        <input type="text" id="title" name="title" value="Announcement: Sample Activity" required class="event-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content">Content</label>
+                        <textarea id="content" name="content" required class="event-input">Join us for Sample Activity!
+    Date: 2024-03-20
+    Time: 2:30 PM
+    Venue: University Hall
+
+    Don't miss this exciting event!</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="googleFormLink">Google Form Link (Optional)</label>
+                        <input type="url" id="googleFormLink" name="googleFormLink" value="https://forms.google.com/sample-form-link" class="event-input">
+                        <small>This demonstrates the Google Form attachment feature</small>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="event-btn" style="flex: 1;">Create Announcement (Demo)</button>
+                        <button type="button" class="event-btn event-btn-secondary" onclick="window.location.href='listAnnouncementsLecturerMT.html'" style="flex: 1;">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Scripts -->
+        <script>
+            document.getElementById('username-display').innerText = 'Student User';
+
+            document.getElementById('logout-link').addEventListener('click', function(e){
+                e.preventDefault();
+                window.location.href = 'login.html';
+            });
+        </script>
+
+        <script src="sidebar.js"></script>
+        <script>
+            loadSidebar('lecturerMT');
+        </script>
+    </body>
+</html>

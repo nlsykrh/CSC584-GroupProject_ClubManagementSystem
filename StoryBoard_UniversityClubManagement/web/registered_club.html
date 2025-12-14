@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Registered Clubs</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+
+    <!-- Sidebar + Topbar placeholder -->
+    <div id="sidebar-container"></div>
+
+    <!-- Main content -->
+    <div class="main-content">
+        <header>
+            <h1>My Registered Clubs</h1>
+            <p>Here are the clubs you have registered for.</p>
+        </header>
+
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>Number</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Date Created</th>
+                    <th>Lecturer</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>September</td>
+                    <td>Volunteer Club</td>
+                    <td>13-09-1977</td>
+                    <td>Dr. Ahmad</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Lavinia Key Club</td>
+                    <td>Treasure Hunt Club</td>
+                    <td>25-11-1979</td>
+                    <td>Prof. Lim</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Sebastian Mullen</td>
+                    <td>Art Club</td>
+                    <td>02-07-1998</td>
+                    <td>Dr. Tan</td>
+                </tr>
+            </tbody>
+        </table>
+        <!-- Register New Club button -->
+        <br>
+        <p><a href="list_club.html" class="btn">Register New Club</a></p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="sidebar.js"></script>
+    <script>
+        // Load sidebar + topbar for student role
+        loadSidebar('student');
+    </script>
+
+    </body>
+</html>

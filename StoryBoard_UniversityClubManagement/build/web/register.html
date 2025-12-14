@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Management System - Register</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: url('images/bg.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: -1;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            z-index: 1;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+        
+        .main-box {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            min-height: 580px;
+            transition: transform 0.3s ease;
+        }
+        
+        .main-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.4);
+        }
+        
+        .box-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .box-header h2 {
+            font-size: 2.2rem;
+            color: #cc6671;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .box-header p {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            font-weight: 400;
+            margin: 0;
+        }
+        
+        .progress-bar {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .progress-step {
+            width: 40px;
+            height: 40px;
+            background: #e0e0e0;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: #777;
+            position: relative;
+            z-index: 2;
+            font-size: 16px;
+            margin: 0 20px;
+        }
+        
+        .progress-step.active {
+            background: linear-gradient(145deg, #cc6671, #c19ca3);
+            color: white;
+        }
+        
+        .progress-step.completed {
+            background: linear-gradient(145deg, #cc6671, #c19ca3);
+            color: white;
+        }
+        
+        .step {
+            display: none;
+        }
+        
+        .step.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            font-size: 1.6rem;
+            color: #cc6671;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+            font-weight: 600;
+        }
+        
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            flex-grow: 1;
+        }
+        
+        .personal-info {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #cc6671;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.95rem;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+        
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+            color: #333;
+        }
+        
+        .input-group input:focus, .input-group select:focus {
+            border-color: #cc6671;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(204, 102, 113, 0.2);
+        }
+        
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        #regFaculty {
+            padding: 12px 15px;
+            padding-left: 45px;
+            background-color: white;
+            cursor: pointer;
+        }
+        
+        #regFaculty option {
+            padding: 10px;
+        }
+        
+        .club-selection {
+            margin-top: 20px;
+        }
+        
+        .club-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .club-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        
+        .club-option:hover {
+            background-color: #f1f1f1;
+            transform: translateY(-3px);
+        }
+        
+        .club-option.selected {
+            background-color: #f8f9fa;
+            border-color: #cc6671;
+            box-shadow: 0 5px 15px rgba(204, 102, 113, 0.2);
+        }
+        
+        .club-option input {
+            margin-right: 10px;
+            accent-color: #cc6671;
+            transform: scale(1.2);
+        }
+        
+        .club-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #2c3e50;
+        }
+        
+        .account-setup {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #cc6671;
+        }
+        
+        .validation-rules {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            border-left: 3px solid #cc6671;
+        }
+        
+        .validation-rules h4 {
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .validation-rules ul {
+            padding-left: 18px;
+        }
+        
+        .validation-rules li {
+            margin-bottom: 4px;
+            color: #7f8c8d;
+            transition: color 0.3s;
+        }
+        
+        .validation-rules li.valid {
+            color: #cc6671;
+            font-weight: 500;
+        }
+        
+        .terms-checkbox {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: #555;
+        }
+        
+        .checkbox-wrapper input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #cc6671;
+        }
+        
+        .terms-link {
+            color: #cc6671;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .terms-link:hover {
+            text-decoration: underline;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: center; 
+            margin-top: 30px;
+        }
+        
+        #step2 .navigation,
+        #step3 .navigation {
+            justify-content: space-between;
+        }
+        
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn-secondary {
+            background: linear-gradient(145deg, #cc6671, #c19ca3);
+            color: white;
+        }
+        
+        .nav-btn-secondary:hover {
+            background: linear-gradient(145deg, #b85561, #a88c92);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .nav-btn-primary {
+            background: linear-gradient(145deg, #cc6671, #c19ca3);
+            color: white;
+        }
+        
+        .nav-btn-primary:hover {
+            background: linear-gradient(145deg, #b85561, #a88c92);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .nav-btn-success {
+            background: linear-gradient(145deg, #cc6671, #c19ca3);
+            color: white;
+        }
+        
+        .nav-btn-success:hover {
+            background: linear-gradient(145deg, #b85561, #a88c92);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(145deg, #cc6671, #c19ca3);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 30px;
+            align-self: center;
+            transition: all 0.3s;
+            width: 250px;
+            letter-spacing: 1px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(204, 102, 113, 0.3);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .feature {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            color: #cc6671;
+            margin-bottom: 15px;
+        }
+        
+        .feature h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: white;
+            font-size: 0.9rem;
+            padding: 20px;
+            width: 100%;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .error {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .main-box {
+                padding: 30px;
+                min-height: 500px;
+            }
+            
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .box-header h2 {
+                font-size: 2rem;
+            }
+            
+            .club-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+                align-items: center;
+            }
+            
+            #step2 .navigation,
+            #step3 .navigation {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                max-width: 200px;
+            }
+            
+            #step2 .navigation .nav-btn,
+            #step3 .navigation .nav-btn {
+                width: 48%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .main-box {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.9rem;
+            }
+            
+            .box-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .club-options {
+                grid-template-columns: 1fr;
+            }
+            
+            #step2 .navigation,
+            #step3 .navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            #step2 .navigation .nav-btn,
+            #step3 .navigation .nav-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Club Management System</h1>
+            <p>Join our vibrant community of clubs and societies. Explore interests, develop skills, and connect with like-minded people.</p>
+        </div>
+        
+        <div class="main-box">
+            <div class="box-header">
+                <h2>Club Registration</h2>
+                <p>Become a member of our clubs and start your journey today</p>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-step completed">1</div>
+                <div class="progress-step active">2</div>
+                <div class="progress-step">3</div>
+            </div>
+            
+            <form id="registerForm">
+                <div class="step active" id="step1">
+                    <h3 class="section-title">Personal Information</h3>
+                    
+                    <div class="personal-info">
+                        <div class="two-columns">
+                            <div class="input-group">
+                                <label for="regName"><i class="fas fa-user"></i> Full Name</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="regName" placeholder="Enter your full name">
+                                </div>
+                                <div class="error" id="regNameError">Name must be at least 2 characters</div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="regStudentId"><i class="fas fa-id-card"></i> Student ID</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-id-card"></i>
+                                    <input type="text" id="regStudentId" placeholder="Enter your student ID">
+                                </div>
+                                <div class="error" id="regStudentIdError">Student ID is required</div>
+                            </div>
+                        </div>
+                        
+                        <div class="two-columns">
+                            <div class="input-group">
+                                <label for="regEmail"><i class="fas fa-envelope"></i> Email Address</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" id="regEmail" placeholder="Enter your email">
+                                </div>
+                                <div class="error" id="regEmailError">Please enter a valid email address</div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="regFaculty"><i class="fas fa-graduation-cap"></i> Faculty</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <select id="regFaculty">
+                                        <option value="">Select your faculty</option>
+                                        <option value="computing">Faculty of Computing</option>
+                                        <option value="engineering">Faculty of Engineering</option>
+                                        <option value="business">Faculty of Business</option>
+                                        <option value="arts">Faculty of Arts & Humanities</option>
+                                        <option value="science">Faculty of Science</option>
+                                        <option value="law">Faculty of Law</option>
+                                        <option value="medicine">Faculty of Medicine</option>
+                                        <option value="education">Faculty of Education</option>
+                                    </select>
+                                </div>
+                                <div class="error" id="regFacultyError">Please select your faculty</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+
+                    <div class="navigation">
+                        <button type="button" class="nav-btn nav-btn-primary" id="nextStep1">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="step" id="step2">
+                    <h3 class="section-title">Club Selection</h3>
+                    <p style="text-align: center; margin-bottom: 25px; color: #666; font-size: 1rem;">Choose clubs to join (select at least one)</p>
+                    
+                    <div class="club-selection">
+                        <div class="club-options">
+                            <div class="club-option" data-club="coding">
+                                <input type="checkbox" id="club-coding">
+                                <span class="club-name">Coding Club</span>
+                            </div>
+                            
+                            <div class="club-option" data-club="debate">
+                                <input type="checkbox" id="club-debate">
+                                <span class="club-name">Debate Society</span>
+                            </div>
+                            
+                            <div class="club-option" data-club="music">
+                                <input type="checkbox" id="club-music">
+                                <span class="club-name">Music Club</span>
+                            </div>
+                            
+                            <div class="club-option" data-club="sports">
+                                <input type="checkbox" id="club-sports">
+                                <span class="club-name">Sports Club</span>
+                            </div>
+                            
+                            <div class="club-option" data-club="art">
+                                <input type="checkbox" id="club-art">
+                                <span class="club-name">Art Society</span>
+                            </div>
+                            
+                            <div class="club-option" data-club="volunteer">
+                                <input type="checkbox" id="club-volunteer">
+                                <span class="club-name">Volunteer Club</span>
+                            </div>
+                        </div>
+                        <div class="error" id="clubSelectionError">Please select at least one club</div>
+                    </div>
+                    
+                    <!-- Two buttons (Previous and Next) for Step 2 -->
+                    <div class="navigation">
+                        <button type="button" class="nav-btn nav-btn-secondary" id="prevStep2">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button type="button" class="nav-btn nav-btn-primary" id="nextStep2">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="step" id="step3">
+                    <h3 class="section-title">Account Setup</h3>
+                    
+                    <div class="account-setup">
+                        <div class="two-columns">
+                            <div class="input-group">
+                                <label for="regPassword">Create Password</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="regPassword" placeholder="Create a password">
+                                </div>
+                                <div class="error" id="regPasswordError">Password must meet all requirements</div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="regConfirmPassword">Confirm Password</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="regConfirmPassword" placeholder="Confirm your password">
+                                </div>
+                                <div class="error" id="regConfirmPasswordError">Passwords do not match</div>
+                            </div>
+                        </div>
+                        
+                        <div class="validation-rules">
+                            <h4>Password Requirements:</h4>
+                            <ul>
+                                <li id="rule-length">At least 8 characters long</li>
+                                <li id="rule-uppercase">One uppercase letter</li>
+                                <li id="rule-lowercase">One lowercase letter</li>
+                                <li id="rule-number">One number</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="terms-checkbox">
+                            <label class="checkbox-wrapper">
+                                <input type="checkbox" id="agreeTerms">
+                                <span class="checkbox-text">
+                                    I agree to the <a href="#" class="terms-link">Terms and Conditions</a>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="error" id="agreeTermsError">You must agree to the terms</div>
+                    </div>
+                    
+                    <!-- Two buttons (Previous and Submit) for Step 3 -->
+                    <div class="navigation">
+                        <button type="button" class="nav-btn nav-btn-secondary" id="prevStep3">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button type="submit" class="nav-btn nav-btn-success">
+                            <i class="fas fa-check"></i> Complete Registration
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-users"></i>
+                <h3>Vibrant Community</h3>
+                <p>Connect with students who share your interests and passions.</p>
+            </div>
+            
+            <div class="feature">
+                <i class="fas fa-calendar-alt"></i>
+                <h3>Regular Events</h3>
+                <p>Participate in workshops, competitions, and social gatherings.</p>
+            </div>
+            
+            <div class="feature">
+                <i class="fas fa-chart-line"></i>
+                <h3>Skill Development</h3>
+                <p>Learn new skills and enhance your personal and professional growth.</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Club Management System | All rights reserved</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const steps = document.querySelectorAll('.step');
+            const progressSteps = document.querySelectorAll('.progress-step');
+            const nextStep1Btn = document.getElementById('nextStep1');
+            const nextStep2Btn = document.getElementById('nextStep2');
+            const prevStep2Btn = document.getElementById('prevStep2');
+            const prevStep3Btn = document.getElementById('prevStep3');
+            const registerForm = document.getElementById('registerForm');
+            
+            const clubOptions = document.querySelectorAll('.club-option');
+            const selectedClubs = new Set();
+            
+            const passwordInput = document.getElementById('regPassword');
+            const validationRules = {
+                length: document.getElementById('rule-length'),
+                uppercase: document.getElementById('rule-uppercase'),
+                lowercase: document.getElementById('rule-lowercase'),
+                number: document.getElementById('rule-number')
+            };
+            
+            nextStep1Btn.addEventListener('click', function() {
+                if (validateStep1()) {
+                    goToStep(2);
+                }
+            });
+            
+            nextStep2Btn.addEventListener('click', function() {
+                if (validateStep2()) {
+                    goToStep(3);
+                }
+            });
+            
+            prevStep2Btn.addEventListener('click', function() {
+                goToStep(1);
+            });
+            
+            prevStep3Btn.addEventListener('click', function() {
+                goToStep(2);
+            });
+            
+            clubOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const checkbox = this.querySelector('input[type="checkbox"]');
+                    const club = this.getAttribute('data-club');
+                    
+                    checkbox.checked = !checkbox.checked;
+                    
+                    if (checkbox.checked) {
+                        selectedClubs.add(club);
+                        this.classList.add('selected');
+                    } else {
+                        selectedClubs.delete(club);
+                        this.classList.remove('selected');
+                    }
+                    
+                    if (selectedClubs.size > 0) {
+                        document.getElementById('clubSelectionError').style.display = 'none';
+                    }
+                });
+            });
+            
+            if (passwordInput) {
+                passwordInput.addEventListener('input', function() {
+                    validatePasswordRealTime(this.value);
+                });
+            }
+            
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (validateStep3()) {
+                    const submitBtn = registerForm.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                    submitBtn.disabled = true;
+                    
+                    setTimeout(function() {
+                        const selectedClubsList = Array.from(selectedClubs).map(club => {
+                            return club.charAt(0).toUpperCase() + club.slice(1) + (club === 'debate' || club === 'art' ? ' Society' : ' Club');
+                        }).join(', ');
+                        
+                        const facultySelect = document.getElementById('regFaculty');
+                        const selectedFaculty = facultySelect.options[facultySelect.selectedIndex].text;
+                        
+                        alert(`✅ Registration Successful!\n\nName: ${document.getElementById('regName').value}\nFaculty: ${selectedFaculty}\nClubs joined: ${selectedClubsList}\n\nRedirecting to login page...`);
+                        
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                        registerForm.reset();
+                        selectedClubs.clear();
+                        clubOptions.forEach(option => {
+                            option.classList.remove('selected');
+                        });
+                        
+                        goToStep(1);
+                        
+                        setTimeout(function() {
+                            window.location.href = 'login.html';
+                        }, 1000);
+                        
+                    }, 1500);
+                }
+            });
+            
+            function validateStep1() {
+                let isValid = true;
+                
+                const regName = document.getElementById('regName');
+                const regNameError = document.getElementById('regNameError');
+                if (regName.value.trim().length < 2) {
+                    regNameError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    regNameError.style.display = 'none';
+                }
+                
+                const regStudentId = document.getElementById('regStudentId');
+                const regStudentIdError = document.getElementById('regStudentIdError');
+                if (regStudentId.value.trim() === '') {
+                    regStudentIdError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    regStudentIdError.style.display = 'none';
+                }
+                
+                const regEmail = document.getElementById('regEmail');
+                const regEmailError = document.getElementById('regEmailError');
+                const email = regEmail.value;
+                
+                const hasAtSymbol = email.includes('@');
+                const hasDot = email.includes('.');
+                
+                if (!hasAtSymbol || !hasDot) {
+                    regEmailError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    regEmailError.style.display = 'none';
+                }
+                
+                const regFaculty = document.getElementById('regFaculty');
+                const regFacultyError = document.getElementById('regFacultyError');
+                if (regFaculty.value === '') {
+                    regFacultyError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    regFacultyError.style.display = 'none';
+                }
+                
+                return isValid;
+            }
+            
+            function validateStep2() {
+                const clubSelectionError = document.getElementById('clubSelectionError');
+                if (selectedClubs.size === 0) {
+                    clubSelectionError.style.display = 'block';
+                    return false;
+                } else {
+                    clubSelectionError.style.display = 'none';
+                    return true;
+                }
+            }
+            
+            function validateStep3() {
+                let isValid = true;
+                
+                const regPassword = document.getElementById('regPassword');
+                const regPasswordError = document.getElementById('regPasswordError');
+                if (!validatePassword(regPassword.value)) {
+                    regPasswordError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    regPasswordError.style.display = 'none';
+                }
+                
+                const regConfirmPassword = document.getElementById('regConfirmPassword');
+                const regConfirmPasswordError = document.getElementById('regConfirmPasswordError');
+                if (regPassword.value !== regConfirmPassword.value) {
+                    regConfirmPasswordError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    regConfirmPasswordError.style.display = 'none';
+                }
+                
+                const agreeTerms = document.getElementById('agreeTerms');
+                const agreeTermsError = document.getElementById('agreeTermsError');
+                if (!agreeTerms.checked) {
+                    agreeTermsError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    agreeTermsError.style.display = 'none';
+                }
+                
+                return isValid;
+            }
+            
+            function validatePasswordRealTime(password) {
+
+                if (password.length >= 8) {
+                    validationRules.length.classList.add('valid');
+                } else {
+                    validationRules.length.classList.remove('valid');
+                }
+                
+                if (/[A-Z]/.test(password)) {
+                    validationRules.uppercase.classList.add('valid');
+                } else {
+                    validationRules.uppercase.classList.remove('valid');
+                }
+                
+                if (/[a-z]/.test(password)) {
+                    validationRules.lowercase.classList.add('valid');
+                } else {
+                    validationRules.lowercase.classList.remove('valid');
+                }
+                
+                if (/[0-9]/.test(password)) {
+                    validationRules.number.classList.add('valid');
+                } else {
+                    validationRules.number.classList.remove('valid');
+                }
+            }
+            
+            function validatePassword(password) {
+                return password.length >= 8 && 
+                       /[A-Z]/.test(password) && 
+                       /[a-z]/.test(password) && 
+                       /[0-9]/.test(password);
+            }
+            
+            function goToStep(stepNumber) {
+
+                steps.forEach(step => step.classList.remove('active'));
+
+                document.getElementById(`step${stepNumber}`).classList.add('active');
+                
+                progressSteps.forEach((step, index) => {
+                    if (index < stepNumber - 1) {
+                        step.classList.add('completed');
+                        step.classList.remove('active');
+                    } else if (index === stepNumber - 1) {
+                        step.classList.add('active');
+                        step.classList.remove('completed');
+                    } else {
+                        step.classList.remove('active', 'completed');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="sidebar-container"></div>
+
+<div class="main-content">
+    <header>
+        <h1>Welcome, Student!</h1>
+        <p>Manage your club registrations and stay updated on activities.</p>
+    </header>
+
+    <section class="cards">
+        <div class="card">
+            <h3>Clubs</h3>
+            <p>Explore available clubs and join your favorites.</p>
+        </div>
+        <div class="card">
+            <h3>Activities</h3>
+            <p>Check upcoming and ongoing activities you can participate in.</p>
+        </div>
+        <div class="card">
+            <h3>Announcements</h3>
+            <p>Stay informed with the latest club announcements.</p>
+        </div>
+    </section>
+</div>
+
+<script src="sidebar.js"></script>
+<script>
+    loadSidebar('student'); // pass role: 'student', 'lecturer', or 'admin'
+</script>
+
+</body>
+</html>
+

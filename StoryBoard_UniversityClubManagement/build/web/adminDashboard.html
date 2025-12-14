@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Club List</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Sidebar + Topbar placeholder -->
+<div id="sidebar-container"></div>
+
+<!-- Main content -->
+<div class="main-content">
+    <header>
+        <h1>Club List</h1>
+        <p>Manage clubs, edit details, and view activities.</p>
+    </header>
+
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>Number</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Date Created</th>
+                <th>Lecturer</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>September</td>
+                <td>Volunteer Club</td>
+                <td>13-09-1977</td>
+                <td>Dr. Ahmad</td>
+                <td>
+                    <div style="display: flex; gap: 8px;">
+                        <a href="edit_club.html" class="btn-small edit">Edit</a>
+                        <button class="btn-small delete">Delete</button>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Lavinia Key update</td>
+                <td>Adventure Club</td>
+                <td>25-11-1979</td>
+                <td>Prof. Lim</td>
+                <td>
+                    <div style="display: flex; gap: 8px;">
+                        <a href="edit_club.html" class="btn-small edit">Edit</a>
+                        <button class="btn-small delete">Delete</button>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Sebastian Mullen</td>
+                <td>Art Club</td>
+                <td>02-07-1998</td>
+                <td>Dr. Tan</td>
+                <td>
+                    <div style="display: flex; gap: 8px;">
+                        <a href="edit_club.html" class="btn-small edit">Edit</a>
+                        <button class="btn-small delete">Delete</button>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <p><a href="add_club.html" class="btn">Add New Club</a></p>
+</div>
+
+<!-- Scripts -->
+<script src="sidebar.js"></script>
+<script>
+    loadSidebar('admin');
+
+    // Delete button popup logic
+    const deleteButtons = document.querySelectorAll('.btn-small.delete');
+    deleteButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // First popup
+            alert("club will be deleted. this action can't be undone");
+            // Second popup
+            alert("club deleted");
+            // Redirect back to dashboard
+            window.location.href = "adminDashboard.html";
+        });
+    });
+
+    // View Activities button logic
+    const viewButtons = document.querySelectorAll('.btn-small.view');
+    viewButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            window.location.href = "view_activities.html";
+        });
+    });
+</script>
+
+</body>
+</html>

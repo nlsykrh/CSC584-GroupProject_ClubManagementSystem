@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Delete Activity</title>
+        <link rel="stylesheet" href="styles.css">
+        <style>
+            .confirmation-container {
+                max-width: 600px;
+                margin: 0 auto;
+                padding: 30px;
+                background: white;
+                border-radius: 10px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+                text-align: center;
+            }
+            .confirmation-buttons {
+                margin-top: 30px;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Sidebar Container -->
+        <div id="sidebar-container"></div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="confirmation-container">
+                <h2>Confirm Delete</h2><br>
+                <p>This simulates the delete confirmation dialog</p>
+                <p>Activity: <strong>Annual Sports Day</strong></p>
+
+                <div class="confirmation-buttons">
+                    <a href="listActivitiesLecturerMT.html" class="event-btn event-btn-delete">Yes, Delete</a>
+                    <a href="listActivitiesLecturerMT.html" class="event-btn event-btn-secondary">Cancel</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scripts -->
+        <script>
+            document.getElementById('username-display').innerText = 'Student User';
+
+            document.getElementById('logout-link').addEventListener('click', function(e){
+                e.preventDefault();
+                window.location.href = 'login.html';
+            });
+        </script>
+
+        <script src="sidebar.js"></script>
+        <script>
+            loadSidebar('lecturerMT');
+        </script>
+    </body>
+</html>
